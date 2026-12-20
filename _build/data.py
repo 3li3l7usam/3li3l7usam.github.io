@@ -529,3 +529,32 @@ _ig['images'] = [r for r in _ig['images'] if not any(k in r for k in ('IG_05_Q1_
 _ig.update(cover=IG + 'IG_01_Jouf.jpg',
            summary='Eighteen vertical infographics for MODON’s social channels and internal communications: industrial city profiles, launches, agreements and awareness days. Each one turns a dense set of figures into a single reading path, built on the MODON grid.',
            facts=[('Client', 'MODON'), ('Role', 'Information design'), ('Scope', '18 infographics, social and internal'), ('Tools', 'Illustrator, Photoshop')])
+
+# ======================================================================== v10: collective housing campaign
+CH = '36_Collective_Housing/'
+BRIEFS['CH'] = ('From an ordinary snapshot to a hero shot.',
+                'Convince investors to build and run workers’ housing inside MODON’s industrial cities: 13 opportunities in 13 cities, housing the teams of the factories next door, with every story ending in one action, register your interest on the Shareek portal.',
+                'Make the building the hero. The site photos were ordinary snapshots, so each one was re-framed, cleaned and re-lit until the housing block stood alone as a cinematic shot, with the headline in the sky and the roof standing in front of it.',
+                'Real buildings, never invented: colour and light corrected, angles and perspective changed to suit the layout, clutter removed, a deep MODON-navy sky, frosted glass panels for the figures and one light-blue call to action.')
+_insert_after('multi-story-factories', [
+ dict(slug='collective-housing', cat='campaigns', title='Housing near the factory', sub='From ordinary site photos to cinematic hero shots.', client='MODON', brief='CH', feat=True,
+      summary='A six-story campaign inviting investors to build workers’ housing in 13 of MODON’s industrial cities, close to the factories whose teams will live there. The only photos available were ordinary site snapshots: dull and washed out, shot wide and off-angle, and crowded with lamp posts, cars, rooftop AC units, water tanks, fences and signs. Each one was rebuilt with AI, not just recoloured: the colour and light corrected, the camera angle and perspective changed to fit the story layout, the clutter removed and the frame recomposed to 9:16, until it became a cinematic shot with the building as its hero, then composed so the building rises through its own headline.',
+      facts=[('Client', 'MODON'), ('Goal', 'Investor interest in workers’ housing, through the Shareek portal'), ('Role', 'Campaign design, photo direction and retouching'),
+             ('Scope', '6 stories, 6 photos rebuilt'), ('Photo work', 'Colour and light corrected; six camera angles explored per building and the best perspective chosen for the layout; lamp posts, cars, AC units, tanks, fences and signs removed; re-framed to 9:16'), ('Tools', 'ChatGPT for clean-up, colour and re-framing, Photoshop, Illustrator')],
+      hero=CH + 'CH_BA_04.jpg', cover=CH + 'CH_01.jpg',
+      images=jpg(CH, 'CH_01', 'CH_02', 'CH_03', 'CH_04', 'CH_05', 'CH_06', 'CH_BA_01', 'CH_BA_02', 'CH_BA_03', 'CH_BA_05', 'CH_BA_06')),
+])
+STEPS['collective-housing'] = [
+    ('The original photo', 'Site snapshot', [(CH + 'CH_Raw_01.jpg', 'Original'), (CH + 'CH_Raw_04.jpg', 'Original')],
+     'Dull, washed-out site photos, shot wide and off-angle, with lamp posts, cars, AC units, tanks and fences in frame.'),
+    ('Six angles, one chosen', 'ChatGPT', [(CH + 'CH_Angles_01.jpg', 'Six angles, one chosen'), (CH + 'CH_Angles_02.jpg', 'Six angles, one chosen')],
+     'Colour and light corrected, then each building re-shot from six camera angles. The perspective that best fits the layout is chosen.'),
+    ('Clean hero shot', 'ChatGPT', [(CH + 'CH_Clean_01.jpg', 'Hero shot'), (CH + 'CH_Clean_04.jpg', 'Hero shot')],
+     'Re-framed to 9:16 with more sky, the building enlarged as the hero, and every pole, car, AC unit, tank, fence and sign removed.'),
+    ('The final story', 'Photoshop, Illustrator', [(CH + 'CH_01.jpg', 'Final'), (CH + 'CH_04.jpg', 'Final')],
+     'The building cut out in Photoshop so its roof stands in front of the headline, then the type, figures and call to action set in Illustrator.')]
+STEPS_NOTE['collective-housing'] = 'Two buildings followed from the original photo to the final story, in four steps.'
+# newest work first: the collective housing campaign leads the campaigns
+_ch = next(p for p in PROJECTS if p['slug'] == 'collective-housing'); PROJECTS.remove(_ch)
+_i = next(k for k, p in enumerate(PROJECTS) if p['cat'] == 'campaigns'); PROJECTS.insert(_i, _ch)
+FEATURED = ['collective-housing'] + [s for s in FEATURED if s != 'collective-housing']
